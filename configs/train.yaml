@@ -1,0 +1,20 @@
+# Defaults for the next-round fine-tuning run.
+# Conservative starting point: frozen ViT encoder, fine-tune decoder + readout head only.
+model:
+  pretrained_model: cpsam
+  freeze_encoder: true
+optim:
+  lr: 1.0e-5
+  weight_decay: 1.0e-4
+  epochs: 100
+  batch_size: 4
+augmentation:
+  rotate: true            # any-angle rotation
+  flip: true              # H + V flip
+  intensity_jitter: 0.1   # +/- 10% multiplicative
+sampling:
+  stratify_by_n_cells: true   # balance 2/3/4-cell stages within an epoch
+eval:
+  iou_thresholds: [0.5, 0.75, 0.9]
+  per_stage: true            # report AP separately for 2-, 3-, 4-cell frames
+  n_cells_accuracy: true     # fraction of frames where predicted cell count == GT

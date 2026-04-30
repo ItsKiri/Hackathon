@@ -1,0 +1,38 @@
+# 29-embryo split, balanced by condition.
+# Train (20): every condition is represented; cleanest embryos kept here.
+# Val (4): one per condition for honest per-condition validation.
+# Test (5): keeps the original 2c+3c so the new fine-tune is directly comparable
+#          to the previous baseline; adds one mex-56 + one po-1 embryo for
+#          generalization signal under RNAi.
+train:
+  - 2a
+  - 2b
+  - 3b
+  - 3d
+  - 3e
+  - A/L/1a
+  - A/L/1e
+  - A/m56/1a
+  - A/m56/1c
+  - Z/m56/1a
+  - Z/m56/1c
+  - Z/m56/3d
+  - Z/m56/3e
+  - Z/po1/1a
+  - Z/po1/1b
+  - Z/po1/1d
+  - Z/po1/2b
+  - Z/po1/2d
+  - Z/po1/2e
+  - Z/po1/2f
+val:
+  - 3a            # ZIF1_L4440 (control)
+  - A/L/1c        # EGD1107_L4440 (control)
+  - A/m56/1b      # EGD1107_mex56
+  - Z/po1/1c      # ZIF1_po1
+test:
+  - 2c            # ZIF1_L4440 (kept from previous baseline)
+  - 3c            # ZIF1_L4440 (kept from previous baseline)
+  - Z/m56/1b      # ZIF1_mex56
+  - Z/m56/1d      # ZIF1_mex56
+  - Z/po1/2c      # ZIF1_po1
